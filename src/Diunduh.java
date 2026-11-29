@@ -1,0 +1,3 @@
+interface Diunduh {
+    String linkUnduh();
+}

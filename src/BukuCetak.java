@@ -1,4 +1,4 @@
-class BukuCetak extends Buku {
+class BukuCetak extends Buku implements Dikirim {
     private final int beratGram;
 
     BukuCetak(String judul, String penulis, int harga, int beratGram) {

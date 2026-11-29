@@ -26,19 +26,6 @@ abstract class Buku implements Produk {
     abstract String keterangan();
     abstract String jenis();   // SEMENTARA, dihapus di Commit 6
 
-    // SEMENTARA: default melempar exception, dihapus di Commit 5
-    public int getBeratGram() {
-        throw new UnsupportedOperationException(judul + " tidak punya berat");
-    }
-
-    public String linkUnduh() {
-        throw new UnsupportedOperationException(judul + " tidak bisa diunduh");
-    }
-
-    public int getDurasiMenit() {
-        throw new UnsupportedOperationException(judul + " bukan buku audio");
-    }
-
     protected String slug() {
         return judul.toLowerCase().replace(' ', '-');
     }

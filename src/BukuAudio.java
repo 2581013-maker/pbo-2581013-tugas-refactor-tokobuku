@@ -1,4 +1,4 @@
-class BukuAudio extends Buku {
+class BukuAudio extends Buku implements Diunduh {
     private final int durasiMenit;
 
     BukuAudio(String judul, String penulis, int harga, int durasiMenit) {
@@ -9,11 +9,6 @@ class BukuAudio extends Buku {
     @Override
     public String linkUnduh() {
         return "https://toko.buku/audio/" + slug();
-    }
-
-    @Override
-    public int getDurasiMenit() {
-        return durasiMenit;
     }
 
     @Override

@@ -1,4 +1,4 @@
-class BukuDigital extends Buku {
+class BukuDigital extends Buku implements Diunduh {
     private final double ukuranMB;
 
     BukuDigital(String judul, String penulis, int harga, double ukuranMB) {
