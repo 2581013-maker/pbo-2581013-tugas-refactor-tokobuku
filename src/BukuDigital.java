@@ -12,17 +12,18 @@ class BukuDigital extends Buku implements Diunduh {
     }
 
     @Override
-    int hargaAkhir() {
+    public int hargaAkhir() {
         return getHarga() * 80 / 100;
     }
 
     @Override
-    String keterangan() {
+    public String keterangan() {
         return ukuranMB + " MB, diskon 20%";
     }
 
     @Override
-    String jenis() {
-        return "DIGITAL";
+    public void masukKe(Keranjang k) {
+        k.tambahProduk(this);
+        k.tambahDiunduh(this);
     }
 }

@@ -12,17 +12,18 @@ class BukuAudio extends Buku implements Diunduh {
     }
 
     @Override
-    int hargaAkhir() {
+    public int hargaAkhir() {
         return getHarga() * 90 / 100;
     }
 
     @Override
-    String keterangan() {
+    public String keterangan() {
         return durasiMenit + " menit, diskon 10%";
     }
 
     @Override
-    String jenis() {
-        return "AUDIO";
+    public void masukKe(Keranjang k) {
+        k.tambahProduk(this);
+        k.tambahDiunduh(this);
     }
 }

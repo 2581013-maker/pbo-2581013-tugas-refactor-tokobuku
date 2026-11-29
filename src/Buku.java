@@ -21,11 +21,6 @@ abstract class Buku implements Produk {
         return harga;
     }
 
-    // dibuat di tiap jenis buku
-    abstract int hargaAkhir();
-    abstract String keterangan();
-    abstract String jenis();   // SEMENTARA, dihapus di Commit 6
-
     protected String slug() {
         return judul.toLowerCase().replace(' ', '-');
     }

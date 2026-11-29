@@ -1,34 +1,50 @@
 import java.util.ArrayList;
 
 class Keranjang {
-    private final ArrayList<Buku> isi = new ArrayList<>();
+    private final ArrayList<Produk> semua = new ArrayList<>();
+    private final ArrayList<Dikirim> dikirim = new ArrayList<>();
+    private final ArrayList<Diunduh> diunduh = new ArrayList<>();
 
-    void tambah(Buku buku) {
-        isi.add(buku);
+    void tambah(Produk produk) {
+        produk.masukKe(this);
     }
 
-    ArrayList<Buku> getIsi() {
-        return isi;
+    void tambahProduk(Produk p) {
+        semua.add(p);
+    }
+
+    void tambahDikirim(Dikirim d) {
+        dikirim.add(d);
+    }
+
+    void tambahDiunduh(Diunduh d) {
+        diunduh.add(d);
+    }
+
+    ArrayList<Produk> getProduk() {
+        return semua;
+    }
+
+    ArrayList<Diunduh> getDiunduh() {
+        return diunduh;
     }
 
     int jumlah() {
-        return isi.size();
+        return semua.size();
     }
 
     int totalBelanja() {
         int total = 0;
-        for (Buku b : isi) {
-            total += b.hargaAkhir();
+        for (Produk p : semua) {
+            total += p.hargaAkhir();
         }
         return total;
     }
 
     int totalBeratGram() {
         int totalBerat = 0;
-        for (Buku b : isi) {
-            if (b.jenis().equals("CETAK")){
-                totalBerat += ((Dikirim) b).getBeratGram();
-            }
+        for (Dikirim d : dikirim) {
+            totalBerat += d.getBeratGram();
         }
         return totalBerat;
     }

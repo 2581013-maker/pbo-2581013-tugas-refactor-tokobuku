@@ -17,17 +17,19 @@ class BukuCetak extends Buku implements Dikirim {
     }
 
     @Override
-    int hargaAkhir() {
+    public int hargaAkhir() {
         return getHarga() + ongkir();
     }
 
-    @Override
-    String keterangan() {
-        return beratGram + " gram, ongkir " + Rupiah.format(ongkir());
-    }
 
     @Override
-    String jenis() {
-        return "CETAK";
+    public String keterangan() {
+        return beratGram + " gram, ongkir " + Rupiah.format(ongkir());
     }
+    @Override
+    public void masukKe(Keranjang k) {
+        k.tambahProduk(this);
+        k.tambahDikirim(this);
+    }
+
 }

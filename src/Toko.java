@@ -4,9 +4,10 @@ class Toko {
     private final EmailSender email = new EmailSender();
     private final FileRiwayat riwayat = new FileRiwayat();
 
-    void tambah(Buku buku) {
-        keranjang.tambah(buku);
+    void tambah(Produk produk) {
+        keranjang.tambah(produk);
     }
+
 
     void checkout(String pelanggan, String alamatEmail, MetodeBayar metode) {
         int total = keranjang.totalBelanja();
