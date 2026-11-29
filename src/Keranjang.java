@@ -26,7 +26,7 @@ class Keranjang {
     int totalBeratGram() {
         int totalBerat = 0;
         for (Buku b : isi) {
-            if (b.jenis.equals("CETAK")) {
+            if (b.jenis().equals("CETAK")){
                 totalBerat += b.getBeratGram();
             }
         }

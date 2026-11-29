@@ -16,7 +16,7 @@ class ConsoleStrukPrinter implements StrukPrinter {
 
         System.out.println("-------------- LINK UNDUH ---------------");
         for (Buku b : keranjang.getIsi()) {
-            if (!b.jenis.equals("CETAK")) {
+            if (!b.jenis().equals("CETAK")) {
                 System.out.println(b.linkUnduh());
             }
         }
