@@ -1,5 +1,5 @@
-class EmailSender {
-    void kirim(String alamat, String isi) {
-        System.out.println("[EMAIL " + alamat + "] " + isi);
+class EmailSender implements PengirimNotifikasi {
+    public void kirim(String tujuan, String isi) {
+        System.out.println("[EMAIL " + tujuan + "] " + isi);
     }
 }
